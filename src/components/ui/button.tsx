@@ -9,6 +9,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        wedding: "border border-gold-dark/50 bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm uppercase tracking-[0.15em] text-[10px] rounded-none",
+        gold: "bg-gold text-emerald hover:bg-gold/90 border border-gold uppercase tracking-[0.1em] text-[9px] rounded-none",
+        weddingOutline: "border border-gold/60 bg-transparent text-ivory hover:bg-gold/10 uppercase tracking-[0.1em] text-[9px] rounded-none",
+        floating: "rounded-full border border-gold/60 bg-ivory text-emerald hover:bg-accent shadow-md",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
