@@ -35,3 +35,4 @@ use the editor.
 - Keep date arithmetic and outbound link creation in browser-safe pure helpers with tests to prevent time-zone and sharing regressions.
 - Gate audio playback behind a guest gesture; keep scratch interactions in a pointer-enabled canvas with an accessible reveal alternative.
 - Embed only a verified venue destination, preserve the official shared link for both map actions, and provide an exact-link fallback instead of a fabricated map.
+- Share preview: `public/og-image.jpg` is a 1200x630 crop of the page's garden photo; og:image uses its absolute URL because relative URLs fail in WhatsApp.
