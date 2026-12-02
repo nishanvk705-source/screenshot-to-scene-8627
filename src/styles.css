@@ -339,3 +339,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 @media (max-width: 380px) { .intro-content h1 { font-size: 43px; } .hero-title { font-size: 65px; } .hero-nav-links { gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+
+.envelope-tappable { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .4s ease, box-shadow .4s ease; }
+.envelope-tappable:hover { transform: translateY(-3px); }
+.envelope-tappable:active { transform: scale(.98); }
+.envelope-tappable:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+.envelope-tappable > * { pointer-events: none; }

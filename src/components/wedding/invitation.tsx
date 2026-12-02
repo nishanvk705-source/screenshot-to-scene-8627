@@ -25,10 +25,10 @@ function Countdown() {
   </div>;
 }
 
-function Envelope({ opening }: { opening: boolean }) {
+function Envelope({ opening, onOpen }: { opening: boolean; onOpen: () => void }) {
   const reduced = useReducedMotion();
   const duration = reduced ? .1 : .8;
-  return <div className="envelope" aria-hidden="true">
+  return <div className="envelope envelope-tappable" role="button" tabIndex={0} autoFocus aria-label="Open your invitation" aria-disabled={opening} onClick={onOpen} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpen(); } }}>
     <motion.div className="envelope-card" animate={opening ? { y: -95 } : { y: 0 }} transition={{ duration, delay: reduced ? 0 : .55 }}><Flourish /><span>{wedding.names}</span><p className="eyebrow mt-3">{wedding.dateLabel}</p></motion.div>
     <div className="envelope-front" />
     <motion.div className="envelope-flap" animate={opening ? { rotateX: 180, zIndex: 1 } : { rotateX: 0 }} transition={{ duration, delay: reduced ? 0 : .15 }} />
@@ -146,8 +146,7 @@ export function WeddingInvitation() {
           <p className="eyebrow text-gold-dark">You are lovingly invited</p>
           <h1 id="opening-title" className="display">{wedding.firstName} <span>&</span> {wedding.secondName}</h1>
           <p className="intro-quote">Two hearts, one beautiful destiny</p>
-          <Envelope opening={opening} />
-          <Button variant="wedding" size="lg" onClick={openInvitation} disabled={opening} autoFocus className="h-12 gap-5 px-8">{opening ? "A beautiful beginning…" : "Open your invitation"}<ArrowRight strokeWidth={1.5} /></Button>
+          <Envelope opening={opening} onOpen={openInvitation} />
           <p className="intro-date eyebrow">With love, blessings & a little magic</p>
           {opening && <Button variant="ghost" size="icon" onClick={toggleMusic} aria-label={playing ? "Mute music" : "Play music"} title={playing ? "Mute music" : "Play music"} className="mt-3">{playing ? <Volume2 /> : <VolumeX />}</Button>}
         </div>
