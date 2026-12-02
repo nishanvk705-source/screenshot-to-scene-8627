@@ -40,8 +40,8 @@ function Envelope({ opening, onOpen }: { opening: boolean; onOpen: () => void })
     onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpen(); } }}
     style={{ transformPerspective: 1200, originX: .5, originY: .5 }}
     initial={false}
-    whileHover={opening || reduced ? undefined : { y: -4, transition: { duration: .5, ease: silk } }}
-    whileTap={opening || reduced ? undefined : { scale: .985 }}
+    whileHover={opening || reduced ? {} : { y: -4, transition: { duration: .5, ease: silk } }}
+    whileTap={opening || reduced ? {} : { scale: .985 }}
     animate={opening
       ? { y: reduced ? 0 : -28, rotateX: reduced ? 0 : 6, scale: reduced ? 1 : 1.04, boxShadow: "0 40px 70px -24px rgba(52,43,37,.45), 0 18px 30px -18px rgba(18,61,50,.35)" }
       : { y: 0, rotateX: 0, scale: 1, boxShadow: "0 18px 40px -22px rgba(52,43,37,.35), 0 6px 14px -10px rgba(52,43,37,.25)" }}
