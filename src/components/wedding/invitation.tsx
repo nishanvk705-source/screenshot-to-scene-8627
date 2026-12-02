@@ -25,18 +25,38 @@ function Countdown() {
   </div>;
 }
 
+const silk = [0.22, 1, 0.36, 1] as const;
+
 function Envelope({ opening, onOpen }: { opening: boolean; onOpen: () => void }) {
   const reduced = useReducedMotion();
-  const duration = reduced ? .1 : .8;
-  return <div className="envelope envelope-tappable" role="button" tabIndex={0} autoFocus aria-label="Open your invitation" aria-disabled={opening} onClick={onOpen} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpen(); } }}>
-    <motion.div className="envelope-card" animate={opening ? { y: -95 } : { y: 0 }} transition={{ duration, delay: reduced ? 0 : .55 }}><Flourish /><span>{wedding.names}</span><p className="eyebrow mt-3">{wedding.dateLabel}</p></motion.div>
+  // One timeline: lift → seal releases → flap opens → letter rises from inside.
+  const t = reduced
+    ? { lift: 0, seal: 0, flap: 0, card: 0, d: .1 }
+    : { lift: 0, seal: .25, flap: .55, card: 1.15, d: 1 };
+  return <motion.div
+    className="envelope envelope-tappable"
+    role="button" tabIndex={0} autoFocus aria-label="Open your invitation" aria-disabled={opening}
+    onClick={onOpen}
+    onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpen(); } }}
+    style={{ transformPerspective: 1200, originX: .5, originY: .5 }}
+    initial={false}
+    whileHover={opening || reduced ? undefined : { y: -4, transition: { duration: .5, ease: silk } }}
+    whileTap={opening || reduced ? undefined : { scale: .985 }}
+    animate={opening
+      ? { y: reduced ? 0 : -28, rotateX: reduced ? 0 : 6, scale: reduced ? 1 : 1.04, boxShadow: "0 40px 70px -24px rgba(52,43,37,.45), 0 18px 30px -18px rgba(18,61,50,.35)" }
+      : { y: 0, rotateX: 0, scale: 1, boxShadow: "0 18px 40px -22px rgba(52,43,37,.35), 0 6px 14px -10px rgba(52,43,37,.25)" }}
+    transition={{ duration: reduced ? .1 : 1.1, ease: silk, delay: t.lift }}
+  >
+    <motion.div className="envelope-card" initial={false} animate={opening ? { y: "-62%" } : { y: "0%" }} transition={{ duration: reduced ? .1 : 1.1, ease: silk, delay: t.card }}><Flourish /><span>{wedding.names}</span><p className="eyebrow mt-3">{wedding.dateLabel}</p></motion.div>
     <div className="envelope-front" />
-    <motion.div className="envelope-flap" animate={opening ? { rotateX: 180, zIndex: 1 } : { rotateX: 0 }} transition={{ duration, delay: reduced ? 0 : .15 }} />
-    <motion.svg className="envelope-seams" viewBox="0 0 350 210" preserveAspectRatio="none" animate={{ opacity: opening ? 0 : .42 }} transition={{ duration: .4 }}><path d="M0 0L175 126L350 0M0 210L128 100M350 210L222 100" fill="none" stroke="currentColor" strokeWidth=".6" /></motion.svg>
+    <motion.div className="envelope-flap" initial={false}
+      animate={opening ? { rotateX: 180, zIndex: 1 } : { rotateX: 0, zIndex: 4 }}
+      transition={{ rotateX: { duration: t.d, ease: [0.65, 0, 0.35, 1], delay: t.flap }, zIndex: { duration: 0, delay: t.flap + t.d / 2 } }} />
+    <motion.svg className="envelope-seams" viewBox="0 0 350 210" preserveAspectRatio="none" initial={false} animate={{ opacity: opening ? 0 : .42 }} transition={{ duration: .5, delay: t.flap }}><path d="M0 0L175 126L350 0M0 210L128 100M350 210L222 100" fill="none" stroke="currentColor" strokeWidth=".6" /></motion.svg>
     {Array.from({ length: 4 }, (_, i) => <CornerOrnament key={i} />)}
     <div className="envelope-ornament"><Flourish /></div>
-    <motion.div className="wax-seal" animate={opening ? { scale: .8, rotate: 12, opacity: 0, y: 30 } : { scale: 1, opacity: 1 }} transition={{ duration: reduced ? .1 : .5 }}><span>{wedding.initials}</span></motion.div>
-  </div>;
+    <motion.div className="wax-seal" initial={false} animate={opening ? { scale: .85, opacity: 0, y: 14 } : { scale: 1, opacity: 1, y: 0 }} transition={{ duration: reduced ? .1 : .55, ease: silk, delay: t.seal }}><span>{wedding.initials}</span></motion.div>
+  </motion.div>;
 }
 
 function CustomCursor() {
@@ -116,11 +136,13 @@ export function WeddingInvitation() {
     void audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }
 
+  const openingRef = useRef(false);
   function openInvitation() {
-    if (opening) return;
+    if (openingRef.current) return;
+    openingRef.current = true;
     setOpening(true);
     playMusic();
-    timerRef.current = setTimeout(() => { setOpened(true); window.scrollTo({ top: 0, behavior: "instant" }); }, reduced ? 200 : 1800);
+    timerRef.current = setTimeout(() => { setOpened(true); window.scrollTo({ top: 0, behavior: "instant" }); }, reduced ? 200 : 2700);
   }
 
   function toggleMusic() {
