@@ -129,13 +129,31 @@ export function WeddingInvitation() {
   }, [opened]);
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
+  const wantMusicRef = useRef(false);
   function playMusic() {
     const audio = audioRef.current;
     if (!audio) return;
-    try { audio.volume = .35; } catch { /* iOS ignores volume */ }
-    if (audio.ended || audio.error) audio.load();
+    wantMusicRef.current = true;
+    // iOS 16.4+: play through the phone's silent switch, like a music app.
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session) { try { session.type = "playback"; } catch { /* unsupported */ } }
+    audio.muted = false;
+    try { audio.volume = 1; } catch { /* iOS ignores volume */ }
+    if (audio.error) audio.load();
     void audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }
+
+  // If a phone blocked the first attempt, the guest's next touch anywhere starts the music.
+  useEffect(() => {
+    if (!opening) return;
+    const retry = () => {
+      const audio = audioRef.current;
+      if (wantMusicRef.current && audio?.paused) playMusic();
+    };
+    document.addEventListener("touchend", retry, { passive: true });
+    document.addEventListener("click", retry);
+    return () => { document.removeEventListener("touchend", retry); document.removeEventListener("click", retry); };
+  }, [opening]);
 
   const openingRef = useRef(false);
   function openInvitation() {
@@ -147,7 +165,7 @@ export function WeddingInvitation() {
   }
 
   function toggleMusic() {
-    if (playing) { audioRef.current?.pause(); setPlaying(false); }
+    if (playing) { wantMusicRef.current = false; audioRef.current?.pause(); setPlaying(false); }
     else playMusic();
   }
 
@@ -256,7 +274,7 @@ export function WeddingInvitation() {
 
     {opened && <Petals page />}
     {opened && <div className="floating-tools" onPointerDown={event => event.stopPropagation()}>
-      <Button variant="floating" size="icon" className="h-11 w-11" onClick={toggleMusic} aria-label={playing ? "Mute music" : "Play music"} aria-pressed={playing} title={playing ? "Mute music" : "Play music"}>{playing ? <Volume2 strokeWidth={1.5} /> : <VolumeX strokeWidth={1.5} />}</Button>
+      <Button variant="floating" size="icon" className="h-11 w-11" onClick={toggleMusic} aria-label={playing ? "Mute music" : "Play music"} aria-pressed={playing} title={playing ? "Mute music" : "Play music"}>{playing ? <span className="soundwave" aria-hidden="true"><i /><i /><i /><i /></span> : <VolumeX strokeWidth={1.5} />}</Button>
       <Button variant="floating" size="icon" className="h-11 w-11" onClick={share} aria-label="Share invitation on WhatsApp" title="Share on WhatsApp"><Share2 strokeWidth={1.5} /></Button>
     </div>}
   </div>;
