@@ -178,7 +178,6 @@ export function WeddingInvitation() {
     <main inert={!opened}>
       <section className="hero" id="home">
         <img className="hero-image" src={wedding.images.garden} width={1536} height={1024} alt="Ivory Mughal arches framed with jasmine and roses in a sunlit wedding garden" fetchPriority="high" />
-        <Petals />
         <header className="hero-nav">
           <a href="#home" className="wordmark" aria-label="Naja and Hainulla, back to top">{wedding.initials}</a>
           <nav className="hero-nav-links" aria-label="Invitation sections"><a href="#beginning">Our story</a><a href="#invitation">Invitation</a><a href="#venue">The venue</a></nav>
@@ -254,6 +253,7 @@ export function WeddingInvitation() {
       <footer className="wedding-footer"><p>{wedding.names} · {wedding.dateLabel}</p><p>Made with love & a little dua</p></footer>
     </main>
 
+    {opened && <Petals page />}
     {opened && <div className="floating-tools">
       <Button variant="floating" size="icon" className="h-11 w-11" onClick={toggleMusic} aria-label={playing ? "Mute music" : "Play music"} aria-pressed={playing} title={playing ? "Mute music" : "Play music"}>{playing ? <Volume2 strokeWidth={1.5} /> : <VolumeX strokeWidth={1.5} />}</Button>
       <Button variant="floating" size="icon" className="h-11 w-11" onClick={share} aria-label="Share invitation on WhatsApp" title="Share on WhatsApp"><Share2 strokeWidth={1.5} /></Button>

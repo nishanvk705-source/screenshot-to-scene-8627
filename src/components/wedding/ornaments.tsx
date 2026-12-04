@@ -12,6 +12,6 @@ export function CornerOrnament() {
   return <svg className="corner-ornament" viewBox="0 0 50 50" fill="none" aria-hidden="true"><path d="M3 47V3h44M9 40V9h31M4 33c10-4 21-12 28-28M9 24c10 0 14-7 14-14" stroke="currentColor" strokeWidth=".7" /><path d="M17 29c-7-2-8-9-4-13 5 3 8 8 4 13Zm9-12c-3-7 2-12 7-11 1 6-2 11-7 11Z" fill="currentColor" opacity=".65" /></svg>;
 }
 
-export function Petals() {
-  return <div className="petals" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>;
+export function Petals({ page = false }: { page?: boolean }) {
+  return <div className={page ? "petals petals-page" : "petals"} aria-hidden="true">{Array.from({ length: page ? 14 : 8 }, (_, i) => <i key={i} />)}</div>;
 }

@@ -347,3 +347,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .envelope-tappable:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
 .envelope-tappable > * { pointer-events: none; }
 .envelope-tappable[aria-disabled="true"]:focus-visible { outline: none; }
+
+/* Page-wide falling petals that stay on screen while guests scroll */
+.petals-page { position: fixed; z-index: 30; }
+.petals i:nth-child(9) { left: 5%; animation-delay: -5s; animation-duration: 22s; }
+.petals i:nth-child(10) { left: 31%; animation-delay: -17s; animation-duration: 20s; }
+.petals i:nth-child(11) { left: 45%; animation-delay: -1s; animation-duration: 24s; }
+.petals i:nth-child(12) { left: 59%; animation-delay: -14s; animation-duration: 21s; }
+.petals i:nth-child(13) { left: 71%; animation-delay: -9s; animation-duration: 23s; }
+.petals i:nth-child(14) { left: 83%; animation-delay: -19s; animation-duration: 19s; }
