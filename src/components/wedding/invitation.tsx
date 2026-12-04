@@ -132,7 +132,8 @@ export function WeddingInvitation() {
   function playMusic() {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.volume = .35;
+    try { audio.volume = .35; } catch { /* iOS ignores volume */ }
+    if (audio.ended || audio.error) audio.load();
     void audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }
 
@@ -157,7 +158,7 @@ export function WeddingInvitation() {
 
   return <div className="wedding-page">
     <CustomCursor />
-    <audio ref={audioRef} src={wedding.music} loop preload="none" onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
+    <audio ref={audioRef} src={wedding.music} loop preload="auto" playsInline onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
     <AnimatePresence>
       {!opened && <motion.div className="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="opening-title" exit={{ opacity: 0 }} transition={{ duration: reduced ? .1 : .9 }}>
         <img className="intro-background" src={wedding.images.garden} width={1536} height={1024} alt="" fetchPriority="high" />
@@ -254,7 +255,7 @@ export function WeddingInvitation() {
     </main>
 
     {opened && <Petals page />}
-    {opened && <div className="floating-tools">
+    {opened && <div className="floating-tools" onPointerDown={event => event.stopPropagation()}>
       <Button variant="floating" size="icon" className="h-11 w-11" onClick={toggleMusic} aria-label={playing ? "Mute music" : "Play music"} aria-pressed={playing} title={playing ? "Mute music" : "Play music"}>{playing ? <Volume2 strokeWidth={1.5} /> : <VolumeX strokeWidth={1.5} />}</Button>
       <Button variant="floating" size="icon" className="h-11 w-11" onClick={share} aria-label="Share invitation on WhatsApp" title="Share on WhatsApp"><Share2 strokeWidth={1.5} /></Button>
     </div>}

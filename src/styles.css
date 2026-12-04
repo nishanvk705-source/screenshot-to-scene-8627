@@ -334,7 +334,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .blessing-section { padding: 70px 25px; }
   .blessing-section .arabic { font-size: 29px; }
   .blessing-section h2 { font-size: 44px; }
-  .floating-tools { bottom: 18px; right: 15px; }
+  .floating-tools { bottom: calc(24px + env(safe-area-inset-bottom)); right: 15px; }
   .wedding-footer { gap: 20px; padding-right: 75px; }
 }
 @media (max-width: 380px) { .intro-content h1 { font-size: 43px; } .hero-title { font-size: 65px; } .hero-nav-links { gap: 10px; } }
@@ -356,3 +356,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .petals i:nth-child(12) { left: 59%; animation-delay: -14s; animation-duration: 21s; }
 .petals i:nth-child(13) { left: 71%; animation-delay: -9s; animation-duration: 23s; }
 .petals i:nth-child(14) { left: 83%; animation-delay: -19s; animation-duration: 19s; }
+
+.floating-tools { z-index: 60; }
+.floating-tools button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; width: 48px; height: 48px; }
