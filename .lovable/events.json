@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.invitation_opened": {
+      "event_schema_version": 1,
+      "description": "A guest tapped the envelope to open the invitation.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.music_playback_failed": {
+      "event_schema_version": 1,
+      "description": "The browser blocked or could not play the background music.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "enum": [
+              "blocked",
+              "unsupported",
+              "network",
+              "other"
+            ],
+            "type": "string"
+          },
+          "trigger": {
+            "enum": [
+              "envelope",
+              "button",
+              "retry_tap"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "trigger",
+          "reason"
+        ],
+        "type": "object"
+      }
+    },
+    "project.music_start_attempted": {
+      "event_schema_version": 1,
+      "description": "The invitation tried to start the background music.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "trigger": {
+            "enum": [
+              "envelope",
+              "button",
+              "retry_tap"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "trigger"
+        ],
+        "type": "object"
+      }
+    },
+    "project.music_toggled": {
+      "event_schema_version": 1,
+      "description": "A guest tapped the music button to turn music on or off.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "enum": [
+              "on",
+              "off"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

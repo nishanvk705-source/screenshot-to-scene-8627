@@ -130,7 +130,7 @@ export function WeddingInvitation() {
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
   const wantMusicRef = useRef(false);
-  function playMusic() {
+  function playMusic(trigger: "envelope" | "button" | "retry_tap") {
     const audio = audioRef.current;
     if (!audio) return;
     wantMusicRef.current = true;
@@ -140,7 +140,13 @@ export function WeddingInvitation() {
     audio.muted = false;
     try { audio.volume = 1; } catch { /* iOS ignores volume */ }
     if (audio.error) audio.load();
-    void audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    window.__lovableEvents?.track?.("project.music_start_attempted", { trigger });
+    void audio.play().then(() => setPlaying(true)).catch((error: unknown) => {
+      setPlaying(false);
+      const name = error instanceof DOMException ? error.name : "";
+      const reason = name === "NotAllowedError" ? "blocked" : name === "NotSupportedError" ? "unsupported" : audio.error?.code === MediaError.MEDIA_ERR_NETWORK ? "network" : "other";
+      window.__lovableEvents?.track?.("project.music_playback_failed", { trigger, reason });
+    });
   }
 
   // If a phone blocked the first attempt, the guest's next touch anywhere starts the music.
@@ -148,7 +154,7 @@ export function WeddingInvitation() {
     if (!opening) return;
     const retry = () => {
       const audio = audioRef.current;
-      if (wantMusicRef.current && audio?.paused) playMusic();
+      if (wantMusicRef.current && audio?.paused) playMusic("retry_tap");
     };
     document.addEventListener("touchend", retry, { passive: true });
     document.addEventListener("click", retry);
@@ -160,13 +166,15 @@ export function WeddingInvitation() {
     if (openingRef.current) return;
     openingRef.current = true;
     setOpening(true);
-    playMusic();
+    window.__lovableEvents?.track?.("project.invitation_opened");
+    playMusic("envelope");
     timerRef.current = setTimeout(() => { setOpened(true); window.scrollTo({ top: 0, behavior: "instant" }); }, reduced ? 200 : 2700);
   }
 
   function toggleMusic() {
+    window.__lovableEvents?.track?.("project.music_toggled", { state: playing ? "off" : "on" });
     if (playing) { wantMusicRef.current = false; audioRef.current?.pause(); setPlaying(false); }
-    else playMusic();
+    else playMusic("button");
   }
 
   function share() {
