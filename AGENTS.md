@@ -36,3 +36,5 @@ use the editor.
 - Music always plays with no toggle: try on load, then start on the envelope tap or first touch, since browsers block audio until a gesture; keep scratch interactions in a pointer-enabled canvas with an accessible reveal alternative.
 - Embed only a verified venue destination, preserve the official shared link for both map actions, and provide an exact-link fallback instead of a fabricated map.
 - Share preview: `public/og-image.jpg` is a 1200x630 crop of the page's garden photo; og:image uses its absolute URL because relative URLs fail in WhatsApp.
+
+- The music file lives in `public/wedding-song.mp3`, not a Lovable asset pointer, because the site is also deployed on Vercel where `/__l5e/` asset URLs 404.

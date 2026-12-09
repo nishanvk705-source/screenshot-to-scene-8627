@@ -1,6 +1,5 @@
 import garden from "@/assets/wedding-garden.jpg";
 import story from "@/assets/wedding-story.jpg";
-import music from "@/assets/beautiful-beginning.mp3.asset.json";
 
 // All wedding content lives here. The date starts at midnight in the wedding's local time zone.
 export const wedding = {
@@ -31,6 +30,7 @@ export const wedding = {
   quranReference: "Quran 30:21",
   duaArabic: "بارك الله لك وبارك عليك وجمع بينكما في خير",
   duaEnglish: "May Allah bless you, shower His blessings upon you, and unite you both in goodness.",
-  music: music.url,
+  // Served from public/ so the song also loads on hosts outside Lovable (e.g. Vercel).
+  music: "/wedding-song.mp3",
   images: { garden, story },
 };
