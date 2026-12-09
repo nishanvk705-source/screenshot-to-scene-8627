@@ -117,7 +117,7 @@ function Venue() {
 export function WeddingInvitation() {
   const [opened, setOpened] = useState(false);
   const [opening, setOpening] = useState(false);
-  const [, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reduced = useReducedMotion();
@@ -171,6 +171,12 @@ export function WeddingInvitation() {
     timerRef.current = setTimeout(() => { setOpened(true); window.scrollTo({ top: 0, behavior: "instant" }); }, reduced ? 200 : 2700);
   }
 
+
+  function toggleMusic() {
+    window.__lovableEvents?.track?.("project.music_toggled", { state: playing ? "off" : "on" });
+    if (playing) { wantMusicRef.current = false; audioRef.current?.pause(); setPlaying(false); }
+    else playMusic("button");
+  }
 
   function share() {
     const url = `${window.location.origin}/`;
@@ -276,6 +282,10 @@ export function WeddingInvitation() {
 
     {opened && <Petals page />}
     {opened && <div className="floating-tools" onPointerDown={event => event.stopPropagation()}>
+      <button type="button" className={`music-pill${playing ? " is-playing" : ""}`} onClick={toggleMusic} aria-label={playing ? "Pause music" : "Play music"} aria-pressed={playing} title={playing ? "Pause music" : "Play music"}>
+        <span className="vinyl" aria-hidden="true"><span className="vinyl-label">{wedding.initials.replace(/\s/g, "")}</span></span>
+        <span className="soundwave" aria-hidden="true"><i /><i /><i /><i /></span>
+      </button>
       <Button variant="floating" size="icon" className="h-11 w-11" onClick={share} aria-label="Share invitation on WhatsApp" title="Share on WhatsApp"><Share2 strokeWidth={1.5} /></Button>
     </div>}
   </div>;
