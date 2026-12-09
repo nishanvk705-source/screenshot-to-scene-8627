@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { ArrowDown, ArrowRight, CalendarDays, Heart, MapPin, Navigation, Share2, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarDays, Heart, MapPin, Navigation, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { wedding } from "@/lib/wedding-config";
 import { calendarLink, getCountdown, whatsappLink } from "@/lib/wedding-utils";
@@ -117,7 +117,7 @@ function Venue() {
 export function WeddingInvitation() {
   const [opened, setOpened] = useState(false);
   const [opening, setOpening] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reduced = useReducedMotion();
@@ -151,7 +151,7 @@ export function WeddingInvitation() {
 
   // If a phone blocked the first attempt, the guest's next touch anywhere starts the music.
   useEffect(() => {
-    if (!opening) return;
+    playMusic("envelope");
     const retry = () => {
       const audio = audioRef.current;
       if (wantMusicRef.current && audio?.paused) playMusic("retry_tap");
@@ -159,7 +159,7 @@ export function WeddingInvitation() {
     document.addEventListener("touchend", retry, { passive: true });
     document.addEventListener("click", retry);
     return () => { document.removeEventListener("touchend", retry); document.removeEventListener("click", retry); };
-  }, [opening]);
+  }, []);
 
   const openingRef = useRef(false);
   function openInvitation() {
@@ -171,11 +171,6 @@ export function WeddingInvitation() {
     timerRef.current = setTimeout(() => { setOpened(true); window.scrollTo({ top: 0, behavior: "instant" }); }, reduced ? 200 : 2700);
   }
 
-  function toggleMusic() {
-    window.__lovableEvents?.track?.("project.music_toggled", { state: playing ? "off" : "on" });
-    if (playing) { wantMusicRef.current = false; audioRef.current?.pause(); setPlaying(false); }
-    else playMusic("button");
-  }
 
   function share() {
     const url = `${window.location.origin}/`;
@@ -197,7 +192,6 @@ export function WeddingInvitation() {
           <p className="intro-quote">Two hearts, one beautiful destiny</p>
           <Envelope opening={opening} onOpen={openInvitation} />
           <p className="intro-date eyebrow">With love, blessings & a little magic</p>
-          {opening && <Button variant="ghost" size="icon" onClick={toggleMusic} aria-label={playing ? "Mute music" : "Play music"} title={playing ? "Mute music" : "Play music"} className="mt-3">{playing ? <Volume2 /> : <VolumeX />}</Button>}
         </div>
       </motion.div>}
     </AnimatePresence>
@@ -282,7 +276,6 @@ export function WeddingInvitation() {
 
     {opened && <Petals page />}
     {opened && <div className="floating-tools" onPointerDown={event => event.stopPropagation()}>
-      <Button variant="floating" size="icon" className="h-11 w-11" onClick={toggleMusic} aria-label={playing ? "Mute music" : "Play music"} aria-pressed={playing} title={playing ? "Mute music" : "Play music"}>{playing ? <span className="soundwave" aria-hidden="true"><i /><i /><i /><i /></span> : <VolumeX strokeWidth={1.5} />}</Button>
       <Button variant="floating" size="icon" className="h-11 w-11" onClick={share} aria-label="Share invitation on WhatsApp" title="Share on WhatsApp"><Share2 strokeWidth={1.5} /></Button>
     </div>}
   </div>;
